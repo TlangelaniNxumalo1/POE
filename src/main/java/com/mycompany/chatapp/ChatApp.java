@@ -31,11 +31,12 @@ public class ChatApp {
         return;
     }
     int menuChoice=0;
-    while(menuChoice!=2){
+    while(menuChoice!=3){
         System.out.println("QuickChat");
         System.out.println("Enter choice "
                 + "\n1.Send Messages "
-                + "\n2.Quit");
+                + "\n2.Show reports"
+                + "\n3.Quit");
         menuChoice = Input.nextInt();
         Input.nextLine();
         
@@ -57,44 +58,80 @@ public class ChatApp {
                 
                 message.generateMessageID();
                 
-                System.out.print("\n Choose an option:"
-                        + "1.Send Message"
-                        +"2. Discard Message"
-                        +"3.Store Message to JSON");
+                System.out.println("\n Choose an option: "
+                        + "\n1.Send Message."
+                        + "\n2.Store message."
+                        + "\n3.Discard message.");
                 
                 int option = Input.nextInt();
                 Input.nextLine();
                 
-               String results;
-               
                switch(option){
-                   case 1: 
-                       results=message.sentMessage(option);
-                       messages.add(message);
-                       break;
-                       
-                   case 2:
-                       results=message.sentMessage(option);
-                       break;
-                   case 3:
-                       results =message.sentMessage(option);
-                       break;
-                   default:
-                       results="Invalid option.Please choose 1,2,3";
-                       
-               
-            }
-                System.out.println(message.sentMessage(option));
-                
-                if(option==1||option==3){
-                    messages.add(message);
+                    case 1: 
+                      System.out.println("Message successfully sent.");
+                      messages.add(message);
+                      break;
+                    case 2:
+                     System.out.println("Message successfully stored.");
+                     messages.add(message);
+                     break;
+                     case 3:
+                      System.out.println("Message discarded.");
+                      break;
+               default:
+                     System.out.println("Invalid option.Please choose 1,2 or 3");
+                      
                 }
             }
         }
-
+        else if(menuChoice==2){
+            MessageReports report = new MessageReports(messages);
+            
+            System.out.println("Report menu.");
+            System.out.println("\n Choose option: "
+            + "\n1. Display senders and recipient."
+            + "\n2. Display longest Message"
+            + "\n3.Search by Message ID"
+            +"\n4. Search by Recipient "
+            + "\n5. Delete by hash"
+            + "\n6.Display full report");
+            
+            int choice = Input.nextInt();
+            Input.nextLine();
+            
+            switch(choice){
+                case 1: 
+                    report.displaySendersAndRecipients();
+                    break;
+                    
+                case 2:
+                    report.diplayLongestMessage();
+                    break;
+                case 3:
+                    System.out.println("Enter messageID: ");
+                    report.searchMessageByID(Input.nextLine());
+                    break;
+                case 4:
+                     System.out.println("Enter Recipient: ");
+                     report.searchRecipient(Input.nextLine());
+                    break;
+                case 5:
+                    System.out.println("Enter Hash: ");
+                    report.deleteMessageByHash(Input.nextLine());
+                    break;
+                case 6:
+                    report.displayReport();
+                    break;
+                    
+                default:
+                    System.out.println("Invalid option");
+                    
+            }
+        }
+        
 } 
-    System.out.println("\nTotal messages stored:"+messages.size());
     System.out.println("Thank you for using QuickChat");
     Input.close();
     }
 }
+
