@@ -30,18 +30,18 @@ public class MessageReports {
         }
         Message longest = storedMessages.get(0);
         for(Message msg : storedMessages){
-            if(msg.getMessageText().length()>longest.getMessageText().length()){
+            if(msg.getTextMessage().length()>longest.getTextMessage().length()){
                 longest = msg;
             }
         }
         System.out.println("Longest Message.");
-        System.out.println(longest.getMessageText());
+        System.out.println(longest.getTextMessage());
     }
     public void searchMessageByID(String messageID){
         for(Message msg : storedMessages){
             if(msg.getMessageID().equals(messageID)){
                 System.out.println("Recipient:"+ msg.getRecipient());
-                System.out.println("Message" + msg.getMessageText());
+                System.out.println("Message" + msg.getTextMessage());
                 return;
             }
         }
@@ -51,7 +51,7 @@ public class MessageReports {
         boolean found = false;
         for(Message msg : storedMessages){
             if(msg.getRecipient().equals(recipient)){
-                System.out.println(msg.validateMessage());
+                System.out.println(msg.sentMessage());
                 found = true;
             }
         }
@@ -62,7 +62,7 @@ public class MessageReports {
     public void deleteMessageByHash(String hash){
         for(int i=0;i<storedMessages.size();i++){
             if(storedMessages.get(i).getMessageHash().equals(hash)){
-                System.out.println("Message deleted: " + storedMessages.get(i).getMessageText());
+                System.out.println("Message deleted: " + storedMessages.get(i).getTextMessage());
                 storedMessages.remove(i);
                 return;
             }
@@ -79,8 +79,8 @@ public class MessageReports {
         for(Message msg : storedMessages){
             System.out.println("Message Hash: " + msg.getMessageHash());
             System.out.println("Recipient: " + msg.getRecipient());
-            System.out.println("Message: " + msg.getMessageText());
-            
+            System.out.println("Message: " + msg.getTextMessage());
+           
         }
     }
        }

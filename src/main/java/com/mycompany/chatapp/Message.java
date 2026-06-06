@@ -15,11 +15,16 @@ public class Message {
   private int messageNumber;
   private String recipient;
   private String text;
+  private String messageHash;
+  private String flag;
+  int totalSent = 0;
 
 public Message(int messageNumber, String recipient, String text){
     this.messageNumber=messageNumber;
     this.recipient = recipient;
     this.text = text;
+    this.messageHash = messageHash;
+    this.flag = "";
     generateMessageID();
 } 
 public void generateMessageID(){
@@ -32,7 +37,7 @@ public boolean checkMessageID(){
 public boolean checkRecipientCell(){
 return recipient.matches("^\\+[0-9]{10,13}$");
 }
-public String validateMessage(){
+public String sentMessage(){
     if(text.length()<=250){
     return"Message ready to send.";
     }else{
@@ -62,27 +67,25 @@ public void storeMessage(){
     System.out.println("Error saving message to JSON file");
     }
 }
-public String sentMessage(int option){
-    if(!checkRecipientCell()){
-        return "Cellphone number is incorrectly formatted.";
+
+public void returnTotalMessages(){
+    System.out.println("Total messages sent: " + totalSent);
+   
     }
     
-    switch(option){
-        case 1: 
-            return "Message successfully sent.";
-        case 2:
-            return "Message discarded.";
-        case 3:
-            storeMessage();
-            return "Message successfully stored to JSON file.";
-        default:
-            return "Invalid option.Please choose 1,2 or 3";
-    }
-}
 public String getMessageID(){
     return messageID;
 }
 public String getMessageHash(){
     return createMessageHash();
+}
+public String getTextMessage(){
+    return text;
+}
+public String getRecipient(){
+    return recipient;
+}
+public String getSender(){
+    return "Tlangelani";
 }
 }
