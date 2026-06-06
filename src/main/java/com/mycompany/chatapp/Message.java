@@ -15,7 +15,6 @@ public class Message {
   private int messageNumber;
   private String recipient;
   private String text;
-  private static int totalSent=0;
 
 public Message(int messageNumber, String recipient, String text){
     this.messageNumber=messageNumber;
@@ -28,21 +27,17 @@ public void generateMessageID(){
     messageID=String.valueOf(1000000L+(long)(random.nextDouble()*9000000));   
 }
 public boolean checkMessageID(){
-    //check messageID length
     return messageID.length()==10;
 }
-public String checkRecipientCell(){
-if(recipient.matches("^\\+[0-9]{10,13}$")){
-    return "Cellphone successfully added.";
-}
-return "Cellphon phone number incorrectly formatted.";
+public boolean checkRecipientCell(){
+return recipient.matches("^\\+[0-9]{10,13}$");
 }
 public String validateMessage(){
     if(text.length()<=250){
     return"Message ready to send.";
     }else{
     int over = text.length()-250;
-    return"Message exceeds 250 characters by"+over+".Please reduce size.";
+    return"Message exceeds 250 characters by"+over+".Please reduce size.";     
     }
     }
 public String createMessageHash(){
@@ -67,23 +62,27 @@ public void storeMessage(){
     System.out.println("Error saving message to JSON file");
     }
 }
-public static String sentMessage(){
-   
-      return "Total messages sent:" + totalSent; 
+public String sentMessage(int option){
+    if(!checkRecipientCell()){
+        return "Cellphone number is incorrectly formatted.";
+    }
+    
+    switch(option){
+        case 1: 
+            return "Message successfully sent.";
+        case 2:
+            return "Message discarded.";
+        case 3:
+            storeMessage();
+            return "Message successfully stored to JSON file.";
+        default:
+            return "Invalid option.Please choose 1,2 or 3";
+    }
 }
 public String getMessageID(){
     return messageID;
 }
 public String getMessageHash(){
     return createMessageHash();
-}
-public String getRecipient(){
-    return recipient;
-}
-public String getMessageText(){
-    return text;
-}
-public String getSender(){
-    return "Tlangelani";
 }
 }
