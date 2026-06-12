@@ -29,7 +29,7 @@ public class MessageReports {
         if(storedCount == 0){
             System.out.println("No stored Messages.");
             return;
-        }
+        }else{
         Message longest = storedMessages[0];
         for(int i=1;i<storedCount;i++)
             if(storedMessages[i].getTextMessage().length()>longest.getTextMessage().length()){
@@ -37,7 +37,7 @@ public class MessageReports {
             System.out.println("Text: " +longest.getTextMessage());
             } 
     }        
-    
+    } 
     public void searchMessageByID(String messageID){
         for(int i =0;i<storedCount;i++){
             if(storedMessages[i].getMessageID().equals(messageID)){
@@ -62,7 +62,7 @@ public class MessageReports {
     public void deleteMessageByHash(String hash){
         for(int i=0;i<storedCount;i++){
             if(storedMessages[i].getMessageHash().equals(hash)){
-                System.out.println("Message deleted: " + storedMessages[1].getTextMessage());
+                System.out.println("Message deleted: " + storedMessages[1].getText());
                 
                
             }
@@ -77,8 +77,12 @@ public class MessageReports {
         System.out.println("Message Report");
         
         for(int i=0;i<storedCount;i++){
+            Message msg = storedMessages[i];
             System.out.println(storedMessages[i].toString());
-           
+           System.out.println("ID" + msg.getMessageID());
+           System.out.println("Hash"+ msg.getMessageHash());
+           System.out.println("TO: "+msg.getRecipient());
+           System.out.println("Text: "+msg.getText());
         }
     }
     public int getStoredCount(){

@@ -116,6 +116,7 @@ public class ChatApp {
                     report.displaySendersAndRecipients();
                     break;
                 case 2:
+                  
                     report.diplayLongestMessage();
                     break;
                 case 3:
