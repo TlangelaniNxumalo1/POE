@@ -5,9 +5,13 @@ package com.mycompany.chatapp;
  *
  * @author Tlangelani Nqobile Nxumalo
  */
-import java.util.ArrayList;
+
 import java.util.Scanner;
 public class ChatApp {
+    
+    private static Message[] messages = new Message[100];
+    private static int messageCount = 0;
+    private static Scanner Input = new Scanner(System.in);
 
     public static void main(String[] args) {//part 1
       Scanner Input = new Scanner(System.in);
@@ -21,7 +25,7 @@ public class ChatApp {
       //part2
       manage.login(Input);
       UserManager manager = new UserManager();
-    ArrayList<Message>messages = new ArrayList<>();
+    
    
    boolean loggedIn = true;
        
@@ -41,6 +45,7 @@ public class ChatApp {
         Input.nextLine();
         
         if(menuChoice==1){
+            
             System.out.print("How many messages do you want to send?");
             int totalMessages = Input.nextInt();
             Input.nextLine();
@@ -57,7 +62,8 @@ public class ChatApp {
                 System.out.println(message.sentMessage());
                 
                 message.generateMessageID();
-                
+            
+            
                 System.out.print("\n Choose an option:"
                         + "\n1.Send Message"
                         + "\n2.Store Message"
@@ -69,12 +75,14 @@ public class ChatApp {
             switch(option){
                 
                 case 1:
+                    messages[messageCount]=message;
+                    messageCount++;
                     System.out.println("Message successfully sent.");
-                    messages.add(message);
                     break;
                 case 2:
+                    messages[messageCount]=message;
+                    messageCount++;
                     System.out.println("Message successfully stored");
-                    messages.add(message);
                     break;
                 case 3:
                     System.out.println("Message dicarded.");
@@ -83,13 +91,14 @@ public class ChatApp {
                     System.out.println("Invalid option.");
             }
             }
+            
             }
             else if(menuChoice ==2){ 
-             if(messages.isEmpty()){
+             if(messageCount == 0){
                     System.out.println("No messages available.Send message first");
                     continue;
                     }
-            MessageReports report = new MessageReports(messages);  
+            MessageReports report = new MessageReports(messages,messageCount); 
                
             System.out.println("Report menu"
             + "\n1. Display senders and recipients"
@@ -130,7 +139,7 @@ public class ChatApp {
             
             }
 } 
-    System.out.println("\nTotal messages stored:"+messages.size());
+    System.out.println("\nTotal messages stored:"+messageCount);
     System.out.println("Thank you for using QuickChat");
     Input.close();
     }

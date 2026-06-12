@@ -82,6 +82,9 @@ public String getMessageHash(){
 public String getTextMessage(){
     return text;
 }
+    public String getText() {
+        return text;
+}
 public String getRecipient(){
     return recipient;
 }
